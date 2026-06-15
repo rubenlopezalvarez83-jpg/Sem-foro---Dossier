@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<!-- Le dice al navegador que este archivo es HTML5 -->
+
+<html lang="es">
+<!-- lang="es" indica que el contenido está en español -->
+
+<head>
+<!-- La cabecera, el ciudadano no la ve pero el navegador sí la necesita -->
+
+    <meta charset="UTF-8">
+    <!-- Permite usar tildes, ñ y caracteres especiales -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Hace que la página se adapte bien a móviles y tablets (RNF-05) -->
+
+    <title>Registrar Incidente · Semáforo</title>
+    <!-- Texto que aparece en la pestaña del navegador -->
+
+    <style>
+    /* Todo lo que va aquí es CSS
+       Define colores, tamaños y posiciones de los elementos */
+
+        body {
+            /* El cuerpo entero de la página */
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            /* Centra la página horizontalmente */
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            /* Barra superior azul oscura, igual en todas las páginas */
+            background-color: #0D1B2A;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .banner-semaforo {
+            /* Banner que muestra el nivel de riesgo previo del semáforo
+               Solo aparece si el ciudadano viene del módulo semáforo
+               y su nivel era rojo o amarillo */
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .banner-rojo {
+            /* Banner rojo si venía del semáforo rojo */
+            background-color: #FFE0E0;
+            border: 1px solid #CC2222;
+            color: #CC2222;
+        }
+
+        .banner-amarillo {
+            /* Banner amarillo si venía del semáforo amarillo */
+            background-color: #FFF8D0;
+            border: 1px solid #B8960C;
+            color: #7A6000;
+        }
+
+        .formulario {
+            /* Contenedor blanco del formulario */
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            border: 1px solid #DDDDDD;
+        }
+
+        .seccion {
+            /* Cada sección del formulario separada visualmente */
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #EEEEEE;
+            /* Línea separadora entre secciones */
+        }
+
+        .seccion:last-child {
+            /* La última sección no necesita línea separadora */
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .seccion-titulo {
+            /* Título de cada sección en rojo */
+            color: #CC2222;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .campo-grupo {
+            /* Agrupa etiqueta y campo de entrada */
+            margin-bottom: 15px;
+        }
+
+        label {
+            /* Etiquetas de los campos */
+            display: block;
+            /* block hace que la etiqueta ocupe su propia línea */
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 6px;
+            /* Espacio entre etiqueta y campo */
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            /* Estilo común para todos los campos de entrada */
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #CCCCCC;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            /* box-sizing evita que el padding desborde el ancho */
+            background-color: #FAFAFA;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            /* Cuando el ciudadano hace clic en un campo
+               aparece un borde azul para indicar que está activo */
+            outline: none;
+            border-color: #2E75B6;
+            background-color: white;
+        }
+
+        .fila-doble {
+            /* Contenedor para poner dos campos lado a lado */
+            display: flex;
+            gap: 15px;
+        }
+
+        .fila-doble .campo-grupo {
+            /* Cada campo ocupa la mitad del ancho */
+            flex: 1;
+        }
+
+        .canal-opciones {
+            /* Contenedor de los botones de canal de comunicación */
+            display: flex;
+            flex-wrap: wrap;
+            /* flex-wrap permite que los botones salten de línea
+               si no caben todos en una fila */
+            gap: 8px;
+        }
+
+        .canal-btn {
+            /* Cada botón de canal (SMS, Llamada, etc.)
+               con forma de píldora redondeada */
+            padding: 8px 16px;
+            border: 2px solid #CCCCCC;
+            border-radius: 20px;
+            background-color: white;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .canal-btn.seleccionado {
+            /* Cuando se selecciona un canal cambia de color
+               JavaScript añade esta clase al pulsar */
+            border-color: #CC2222;
+            background-color: #FFE0E0;
+            color: #CC2222;
+            font-weight: bold;
+        }
+
+        textarea {
+            /* Campo de texto multilínea para la descripción */
+            height: 120px;
+            resize: vertical;
+            /* resize: vertical permite al ciudadano hacer más alto
+               el cuadro de texto arrastrando desde abajo */
+        }
+
+        .aviso-rgpd {
+            /* Cuadro azul con el aviso de protección de datos */
+            background-color: #EBF3FB;
+            border: 1px solid #2E75B6;
+            border-radius: 6px;
+            padding: 12px 15px;
+            font-size: 13px;
+            color: #2E75B6;
+            margin-bottom: 20px;
+        }
+
+        .botones {
+            /* Contenedor de los botones, flex los pone lado a lado
+               space-between los separa a los extremos */
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .btn-cancelar {
+            /* Botón gris para cancelar */
+            background-color: #EEEEEE;
+            color: #555;
+            padding: 12px 24px;
+            border: 1px solid #CCCCCC;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-generar {
+            /* Botón verde para generar el dossier */
+            background-color: #1A7A2A;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+<!-- Aquí empieza todo lo que el ciudadano verá en pantalla -->
+
+    <div class="header">
+        <h2>Semáforo · Generador de Dossier</h2>
+    </div>
+
+    <h2>Registrar Datos del Incidente</h2>
+    <p style="color:#888; font-style:italic;">
+        Complete los campos para generar el dossier
+    </p>
+
+    <!-- Banner que muestra el nivel de riesgo previo
+         Solo aparece si el nivel es rojo o amarillo
+         Si es verde no tiene sentido mostrar advertencia -->
+    {% if nivel == 'rojo' %}
+    <div class="banner-semaforo banner-rojo">
+        ● Nivel de riesgo alto detectado previamente por el semáforo
+    </div>
+    {% elif nivel == 'amarillo' %}
+    <div class="banner-semaforo banner-amarillo">
+        ● Nivel de riesgo medio detectado previamente por el semáforo
+    </div>
+    {% endif %}
+
+    <!-- Formulario que enviará los datos a Flask
+         action="/generar_dossier" indica a qué ruta van los datos
+         method="POST" los envía de forma segura -->
+    <form action="/generar_dossier" method="POST">
+
+        <div class="formulario">
+
+            <!-- SECCIÓN 0: Datos del denunciante -->
+            <div class="seccion">
+                <div class="seccion-titulo">0. Datos del denunciante</div>
+
+                <div class="campo-grupo">
+                    <label>Nombre y apellidos *</label>
+                    <input type="text" name="nombre"
+                           placeholder="Ej: Juan García López">
+                    <!-- name="nombre" es el nombre con el que
+                         Flask recibirá este dato -->
+                </div>
+
+                <div class="fila-doble">
+                <!-- Dos campos en la misma fila -->
+                    <div class="campo-grupo">
+                        <label>DNI / NIE *</label>
+                        <input type="text" name="dni"
+                               placeholder="Ej: 12345678A">
+                    </div>
+                    <div class="campo-grupo">
+                        <label>Teléfono de contacto</label>
+                        <input type="text" name="telefono_victima"
+                               placeholder="Ej: 600 000 000">
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label>Email de contacto</label>
+                    <input type="text" name="email_victima"
+                           placeholder="Ej: tunombre@email.com">
+                </div>
+            </div>
+
+            <!-- SECCIÓN 1: Datos básicos del incidente -->
+            <div class="seccion">
+                <div class="seccion-titulo">1. Datos básicos del incidente</div>
+
+                <div class="fila-doble">
+                    <div class="campo-grupo">
+                        <label>Fecha del incidente *</label>
+                        <input type="date" name="fecha">
+                        <!-- type="date" genera un selector de fecha
+                             automáticamente en el navegador -->
+                    </div>
+                    <div class="campo-grupo">
+                        <label>Tipo de fraude *</label>
+                        <select name="tipo_fraude">
+                        <!-- select es un desplegable de opciones -->
+                            <option value="">-- Seleccione --</option>
+                            <option value="Phishing">Phishing (email falso)</option>
+                            <option value="Smishing">Smishing (SMS falso)</option>
+                            <option value="Vishing">Vishing (llamada falsa)</option>
+                            <option value="Otro">Otro tipo de fraude</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label style="margin-bottom: 10px;">Canal de comunicación utilizado por el atacante</label>
+                    <div class="canal-opciones">
+                        <!-- Botones radio ocultos con píldoras visuales
+                             type="radio" permite seleccionar solo uno
+                             display:none oculta el botón real
+                             El span con clase canal-btn es lo que ve el ciudadano
+                             JavaScript se encarga de añadir la clase seleccionado -->
+                        <label style="display:inline; margin:0;">
+                            <input type="radio" name="canal" value="SMS" style="display:none;">
+                            <span class="canal-btn">SMS</span>
+                        </label>
+                        <label style="display:inline; margin:0;">
+                            <input type="radio" name="canal" value="Llamada" style="display:none;">
+                            <span class="canal-btn">Llamada telefónica</span>
+                        </label>
+                        <label style="display:inline; margin:0;">
+                            <input type="radio" name="canal" value="Email" style="display:none;">
+                            <span class="canal-btn">Email</span>
+                        </label>
+                        <label style="display:inline; margin:0;">
+                            <input type="radio" name="canal" value="WhatsApp" style="display:none;">
+                            <span class="canal-btn">WhatsApp</span>
+                        </label>
+                        <label style="display:inline; margin:0;">
+                            <input type="radio" name="canal" value="Otro" style="display:none;">
+                            <span class="canal-btn">Otro</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: Datos económicos -->
+            <div class="seccion">
+                <div class="seccion-titulo">2. Datos económicos</div>
+
+                <div class="fila-doble">
+                    <div class="campo-grupo">
+                        <label>Importe afectado</label>
+                        <input type="text" name="importe"
+                               placeholder="Ej: 1500,00">
+                        <!-- Sin símbolo de moneda para admitir
+                             euros, dólares o criptomonedas -->
+                    </div>
+                    <div class="campo-grupo">
+                        <label>Entidad bancaria</label>
+                        <input type="text" name="entidad"
+                               placeholder="Nombre del banco">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: Datos del atacante -->
+            <div class="seccion">
+                <div class="seccion-titulo">3. Datos del atacante (si los conoce)</div>
+
+                <div class="fila-doble">
+                    <div class="campo-grupo">
+                        <label>Teléfono del atacante</label>
+                        <input type="text" name="telefono_atacante"
+                               placeholder="Ej: +34 600 000 000">
+                    </div>
+                    <div class="campo-grupo">
+                        <label>Email del atacante</label>
+                        <input type="text" name="email_atacante"
+                               placeholder="Ej: fraude@ejemplo.com">
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label>Dirección web o aplicación utilizada</label>
+                    <input type="text" name="web_atacante"
+                           placeholder="URL, nombre de web o aplicación utilizada">
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: Descripción del fraude -->
+            <div class="seccion">
+                <div class="seccion-titulo">4. Descripción breve de cómo se produjo el fraude *</div>
+
+                <div class="campo-grupo">
+                    <label>Explique con sus palabras qué ocurrió, en qué orden y cómo actuó el atacante</label>
+                    <textarea name="descripcion"
+                              placeholder="Ej: Recibí un SMS de mi banco pidiéndome que accediese a un enlace...">
+                    </textarea>
+                    <!-- textarea es el campo multilínea
+                         resize: vertical en el CSS permite
+                         al ciudadano agrandarlo arrastrando -->
+                </div>
+            </div>
+
+        </div>
+        <!-- Fin del formulario blanco -->
+
+        <!-- Aviso de protección de datos RGPD -->
+        <div class="aviso-rgpd" style="margin-top:15px;">
+            Los datos introducidos se procesarán exclusivamente para generar el dossier
+            y no serán almacenados en ningún servidor. (RGPD)
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="botones">
+            <a href="/" class="btn-cancelar">← Cancelar</a>
+            <!-- Al pulsar Cancelar vuelve a la página de inicio -->
+            <button type="submit" class="btn-generar">
+                Generar dossier →
+            </button>
+            <!-- type="submit" envía el formulario a /generar_dossier -->
+        </div>
+
+    </form>
+    <!-- Fin del formulario -->
+
+    <!-- JavaScript para el efecto visual de los botones de canal
+         JavaScript se ejecuta en el navegador, no en el servidor
+         Aquí solo lo usamos para cambiar el estilo visual
+         cuando el ciudadano selecciona un canal -->
+    <script>
+        document.querySelectorAll('.canal-opciones input[type="radio"]').forEach(function(radio) {
+            /* querySelectorAll busca todos los inputs radio
+               forEach recorre cada uno y le añade un evento */
+            radio.addEventListener('change', function() {
+                /* Cuando cambia la selección quita el estilo
+                   de todos los botones y se lo pone solo al seleccionado */
+                document.querySelectorAll('.canal-btn').forEach(function(btn) {
+                    btn.classList.remove('seleccionado');
+                });
+                this.nextElementSibling.classList.add('seleccionado');
+            });
+        });
+    </script>
+
+</body>
+<!-- Fin del contenido visible -->
+
+</html>
+<!-- Fin del documento HTML -->

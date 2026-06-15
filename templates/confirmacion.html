@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<!-- Le dice al navegador que este archivo es HTML5 -->
+
+<html lang="es">
+<!-- lang="es" indica que el contenido está en español -->
+
+<head>
+<!-- La cabecera, el ciudadano no la ve pero el navegador sí la necesita -->
+
+    <meta charset="UTF-8">
+    <!-- Permite usar tildes, ñ y caracteres especiales -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Hace que la página se adapte bien a móviles y tablets (RNF-05) -->
+
+    <title>Dossier Generado · Semáforo</title>
+    <!-- Texto que aparece en la pestaña del navegador -->
+
+    <style>
+    /* Todo lo que va aquí es CSS
+       Define colores, tamaños y posiciones de los elementos */
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            /* Barra superior azul oscura, igual en todas las páginas */
+            background-color: #0D1B2A;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .check-exito {
+            /* Círculo verde con el símbolo de verificación
+               Indica al ciudadano que el dossier se generó correctamente */
+            text-align: center;
+            margin: 20px 0 10px 0;
+            font-size: 60px;
+        }
+
+        .titulo-exito {
+            /* Texto verde de confirmación */
+            text-align: center;
+            color: #1A7A2A;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .resumen-box {
+            /* Cuadro gris claro con el resumen de los datos del dossier */
+            background-color: #F9F9F9;
+            border: 1px solid #DDDDDD;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .resumen-titulo {
+            /* Título del cuadro de resumen */
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .resumen-fila {
+            /* Cada fila del resumen con etiqueta y valor */
+            display: flex;
+            padding: 6px 0;
+            border-bottom: 1px solid #EEEEEE;
+            font-size: 14px;
+        }
+
+        .resumen-fila:last-child {
+            /* La última fila no necesita línea separadora */
+            border-bottom: none;
+        }
+
+        .resumen-label {
+            /* Etiqueta de cada dato en negrita */
+            font-weight: bold;
+            color: #555;
+            width: 180px;
+            /* Ancho fijo para que todos los valores queden alineados */
+            flex-shrink: 0;
+            /* flex-shrink: 0 evita que se encoja si el texto es largo */
+        }
+
+        .resumen-valor {
+            /* Valor de cada dato */
+            color: #333;
+        }
+
+        .pasos-box {
+            /* Cuadro azul con los pasos siguientes recomendados */
+            background-color: #EBF3FB;
+            border: 1px solid #2E75B6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .pasos-titulo {
+            /* Título del cuadro de pasos */
+            font-size: 15px;
+            font-weight: bold;
+            color: #2E75B6;
+            margin-bottom: 12px;
+        }
+
+        .paso {
+            /* Cada paso numerado */
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .paso-numero {
+            /* Círculo azul con el número del paso */
+            background-color: #2E75B6;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            /* 50% convierte el cuadrado en círculo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 10px;
+            margin-top: 1px;
+        }
+
+        .btn-descarga {
+            /* Botón verde grande para descargar el PDF
+               Es el botón más importante de la pantalla */
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background-color: #1A7A2A;
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+        }
+
+        .btn-gc {
+            /* Botón azul oscuro para ir al portal de la Guardia Civil */
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #1C3A5E;
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .btn-inicio {
+            /* Botón gris para volver al inicio */
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #EEEEEE;
+            color: #555;
+            text-align: center;
+            border: 1px solid #CCCCCC;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+    </style>
+</head>
+
+<body>
+<!-- Aquí empieza todo lo que el ciudadano verá en pantalla -->
+
+    <div class="header">
+        <h2>Semáforo · Generador de Dossier</h2>
+    </div>
+
+    <!-- Icono de éxito y título -->
+    <div class="check-exito">✅</div>
+    <div class="titulo-exito">Dossier generado correctamente</div>
+
+    <!-- Cuadro resumen con los datos principales del dossier
+         Jinja2 muestra los datos guardados en la sesión -->
+    <div class="resumen-box">
+        <div class="resumen-titulo">Resumen del dossier:</div>
+
+        <div class="resumen-fila">
+            <span class="resumen-label">Nombre:</span>
+            <span class="resumen-valor">{{ resumen.get('nombre', 'No especificado') }}</span>
+            <!-- resumen.get('nombre') recupera el nombre del diccionario
+                 Si no existe devuelve 'No especificado' -->
+        </div>
+        <div class="resumen-fila">
+            <span class="resumen-label">DNI / NIE:</span>
+            <span class="resumen-valor">{{ resumen.get('dni', 'No especificado') }}</span>
+        </div>
+        <div class="resumen-fila">
+            <span class="resumen-label">Fecha del incidente:</span>
+            <span class="resumen-valor">{{ resumen.get('fecha', 'No especificada') }}</span>
+        </div>
+        <div class="resumen-fila">
+            <span class="resumen-label">Tipo de fraude:</span>
+            <span class="resumen-valor">{{ resumen.get('tipo_fraude', 'No especificado') }}</span>
+        </div>
+        <div class="resumen-fila">
+            <span class="resumen-label">Canal del atacante:</span>
+            <span class="resumen-valor">{{ resumen.get('canal', 'No especificado') }}</span>
+        </div>
+        <div class="resumen-fila">
+            <span class="resumen-label">Importe afectado:</span>
+            <span class="resumen-valor">{{ resumen.get('importe', 'No especificado') }}</span>
+        </div>
+        <div class="resumen-fila">
+            <span class="resumen-label">Entidad bancaria:</span>
+            <span class="resumen-valor">{{ resumen.get('entidad', 'No especificada') }}</span>
+        </div>
+
+        <!-- Nivel de riesgo solo si el ciudadano pasó por el semáforo -->
+        {% if nivel %}
+        <div class="resumen-fila">
+            <span class="resumen-label">Nivel de riesgo previo:</span>
+            <span class="resumen-valor"
+                  style="color: {% if nivel == 'rojo' %}#CC2222{% elif nivel == 'amarillo' %}#B8960C{% else %}#1A7A2A{% endif %}; font-weight: bold;">
+                {{ nivel | upper }}
+                <!-- | upper convierte el texto a mayúsculas en Jinja2 -->
+            </span>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Pasos siguientes recomendados -->
+    <div class="pasos-box">
+        <div class="pasos-titulo">Pasos siguientes recomendados:</div>
+
+        <div class="paso">
+            <div class="paso-numero">1</div>
+            <div>Descargue el dossier en PDF pulsando el botón inferior.</div>
+        </div>
+        <div class="paso">
+            <div class="paso-numero">2</div>
+            <div>Acceda al portal de denuncia online de la Guardia Civil (Grupo EDITE).</div>
+        </div>
+        <div class="paso">
+            <div class="paso-numero">3</div>
+            <div>Adjunte el dossier descargado a su denuncia online.</div>
+        </div>
+        <div class="paso">
+            <div class="paso-numero">4</div>
+            <div>Contacte con su entidad bancaria para iniciar el proceso de reclamación.</div>
+        </div>
+    </div>
+
+    <!-- Botón principal de descarga del PDF -->
+    <a href="/descargar_pdf" class="btn-descarga">
+        ⬇ Descargar dossier en PDF
+    </a>
+    <!-- href="/descargar_pdf" llama a la ruta Flask que recupera
+         el PDF de la sesión y lo envía al navegador -->
+
+    <!-- Botón para ir al portal de denuncia de la Guardia Civil -->
+    <a href="https://www.guardiacivil.es/es/servicios/telematicos/index.html" target="_blank" class="btn-gc">
+        Guardia Civil · Grupo EDITE — Portal de denuncia online
+    </a>
+    <!-- target="_blank" abre el enlace en una pestaña nueva
+         para que el ciudadano no pierda la página actual -->
+
+    <!-- Botón para volver al inicio -->
+    <a href="/" class="btn-inicio">← Volver al inicio</a>
+
+</body>
+<!-- Fin del contenido visible -->
+
+</html>
+<!-- Fin del documento HTML -->
